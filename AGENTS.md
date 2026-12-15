@@ -45,6 +45,6 @@ src/
   types/                  # TypeScript types
 public/sites/boostlab/    # Images (served as-is, no cache headers on Hostinger)
 src/assets/boostlab/      # Fonts and videos, bundled under hashed, long-cached URLs
-scripts/                  # Asset build scripts (e.g. themed backdrops and sprites)
+scripts/                  # Asset build scripts (e.g. the QR sticker: npm run qr)
 BoostlabStudioAssets/     # Source game art (not served)
 ```

@@ -36,7 +36,7 @@ export function QrLanding() {
           width={header.logo.width}
           height={header.logo.height}
           className={styles.logo}
-          priority
+          preload
         />
         {/* English name: under lang="tr" the uppercase would turn "Studio" into "STUDİO". */}
         <p className={styles.kicker} lang="en">

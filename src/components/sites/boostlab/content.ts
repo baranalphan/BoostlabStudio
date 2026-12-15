@@ -9,11 +9,13 @@ import type {
   SiteMedia,
   ContactField,
   NewsItem,
-  ShowreelGame,
+  Game,
 } from "@/types/boostlab";
 import weAreBoostlabVideo from "@/assets/boostlab/videos/we-are-boostlab.mp4";
 import idleReefVideo from "@/assets/boostlab/videos/idle-reef-trailer.mp4";
 import pyramidDiggersVideo from "@/assets/boostlab/videos/pyramid-diggers.mp4";
+import idleReefPreview from "@/assets/boostlab/videos/idle-reef-preview.mp4";
+import pyramidDiggersPreview from "@/assets/boostlab/videos/pyramid-diggers-preview.mp4";
 
 const IMG = "/sites/boostlab/images";
 
@@ -93,31 +95,29 @@ export const homeNews = {
 /* --------------------------------------------------------------------- games */
 
 /**
- * The showreel that opens the games page. To add a game's clip, drop the MP4 in
- * src/assets/boostlab/videos, import it at the top of this file and set `video` to the
- * import; the poster keeps showing until it loads.
+ * The games page: its heading, then every game in the list in this order. To add a trailer
+ * or a preview loop, drop the MP4 in src/assets/boostlab/videos, import it at the top of
+ * this file and set `video` or `preview` to the import.
  */
-export const gamesShowreel = {
-  label: "Showreel",
-  title: "See them in action",
-  /** The scroll journey under the showreel. */
-  journey: {
-    label: "Explore",
+export const gamesPage = {
+  hero: {
+    label: "Games",
     title: "Our games",
-    hint: "Scroll to travel",
+    /** One word under the heading, between two stars. */
+    word: "Boostlab",
   },
   games: [
     {
       title: "Idle Reef",
       accent: "#4cb8ff",
-      theme: "reef",
       video: idleReefVideo,
-      icon: { url: `${IMG}/idle-reef-icon-cutout.webp`, cutout: true },
       tagline: "Your desktop. Now an aquarium.",
       blurb:
         "Idle Reef turns the screen you work on into a living reef. Hatch eggs, discover new fish and earn points while you work.",
       tags: ["Idle", "Desktop aquarium"],
       url: IDLE_REEF_STEAM,
+      released: "2026-10-31",
+      preview: idleReefPreview,
       logo: { url: `${IMG}/idle-reef-logo.webp`, width: 779, height: 577 },
       shots: [`${IMG}/shots/idle-reef-2.webp`, `${IMG}/shots/idle-reef-1.webp`, `${IMG}/shots/idle-reef-3.webp`],
       poster: {
@@ -131,16 +131,12 @@ export const gamesShowreel = {
     {
       title: "Pyramid Diggers",
       accent: "#f0a64a",
-      theme: "desert",
       video: pyramidDiggersVideo,
-      // The clip is 2:1 letterboxed to 1920 × 1080 (60 px bars top and bottom): 1080 / 960,
-      // plus a hair so no dark edge row survives scaling.
-      videoZoom: 1.13,
-      icon: { url: `${IMG}/pyramid-diggers-icon.webp`, cutout: true },
       tagline: "Raise a wonder, block by block.",
       blurb:
         "Lead your workers across the desert, haul stone and raise monuments until your pyramid touches the sky. Just keep an eye on what's up there.",
       tags: ["Building", "Ancient Egypt"],
+      preview: pyramidDiggersPreview,
       logo: { url: `${IMG}/pyramid-diggers-logo.webp`, width: 952, height: 700 },
       shots: [`${IMG}/shots/pyramid-1.webp`, `${IMG}/shots/pyramid-2.webp`, `${IMG}/shots/pyramid-3.webp`],
       poster: {
@@ -154,9 +150,7 @@ export const gamesShowreel = {
     {
       title: "Sins Simulator",
       accent: "#ff4d5e",
-      theme: "city",
-      // No clip: the reel shows the "coming soon" card.
-      icon: { url: `${IMG}/sins-simulator-icon.webp`, cutout: true },
+      // No trailer or preview yet: the panel and the hover preview show the stills.
       tagline: "Content rated: spicy.",
       blurb:
         "A rain-soaked city where every deal is a risk. Hustle your way up from the street and build an empire after dark.",
@@ -171,7 +165,7 @@ export const gamesShowreel = {
         height: 1792,
       },
     },
-  ] as ShowreelGame[],
+  ] as Game[],
 };
 
 export const gamesCta = {

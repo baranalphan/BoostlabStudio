@@ -15,15 +15,26 @@ import styles from "./Header.module.css";
 export function Header() {
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const lastScroll = useRef(0);
+  // Where the scroll last turned (or the header last changed), so a slow, smooth scroll
+  // that moves a few pixels a frame still adds up to a direction.
+  const turn = useRef(0);
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      const delta = y - lastScroll.current;
-      if (y < 80) setHidden(false);
-      else if (Math.abs(delta) > 6) setHidden(delta > 0);
-      lastScroll.current = y;
+      if (y <= 0) {
+        setHidden(false);
+        turn.current = 0;
+        return;
+      }
+      const travelled = y - turn.current;
+      if (travelled > 8) {
+        setHidden(true);
+        turn.current = y;
+      } else if (travelled < -8) {
+        setHidden(false);
+        turn.current = y;
+      }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

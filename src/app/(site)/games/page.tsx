@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { GamesStage } from "@/components/sites/boostlab/blocks/GamesStage";
+import { GamesHero } from "@/components/sites/boostlab/blocks/GamesHero";
+import { GamesIndex } from "@/components/sites/boostlab/blocks/GamesIndex";
 import { CtaBlock } from "@/components/sites/boostlab/blocks/CtaBlock";
 import { gamesCta } from "@/components/sites/boostlab/content";
 import { jsonLd, pageMetadata } from "@/lib/seo";
@@ -19,7 +20,8 @@ export default function GamesPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(gamesList)} />
-      <GamesStage />
+      <GamesHero />
+      <GamesIndex />
       <CtaBlock
         label={gamesCta.label}
         heading={gamesCta.heading}

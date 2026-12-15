@@ -1,4 +1,4 @@
-import { gamesShowreel } from "@/components/sites/boostlab/content";
+import { gamesPage } from "@/components/sites/boostlab/content";
 import { SITE_URL } from "./seo";
 
 /** Our games as schema.org VideoGames in a list, so search engines and agents see them as games. */
@@ -7,7 +7,7 @@ export function gamesItemList() {
     "@type": "ItemList",
     "@id": `${SITE_URL}/games#list`,
     name: "Games by Boostlab Game Studio",
-    itemListElement: gamesShowreel.games.map((game, i) => ({
+    itemListElement: gamesPage.games.map((game, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {

@@ -1,6 +1,6 @@
 import {
   footer,
-  gamesShowreel,
+  gamesPage,
   homeAbout,
   homeNews,
   supportContact,
@@ -17,7 +17,7 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./seo";
 const url = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
 
 function gamesMarkdown() {
-  return gamesShowreel.games
+  return gamesPage.games
     .map((game) =>
       [
         `### ${game.title}`,
@@ -97,7 +97,7 @@ export function llmsTxt() {
   const pages = Object.values(AGENT_PAGES)
     .map((page) => `- [${page.title}](${url(page.markdown)}): ${page.summary}`)
     .join("\n");
-  const games = gamesShowreel.games
+  const games = gamesPage.games
     .map((game) => `- [${game.title}](${game.url ?? url("/games.md")}): ${game.tagline} ${game.url ? "Out now on Steam." : "Coming soon."}`)
     .join("\n");
   const profiles = footer.socials

@@ -1,0 +1,76 @@
+/* The page opens on black under the fixed header: its height (top padding plus the menu
+   toggle, or the nav buttons on desktop), then the usual large gap. The list below brings
+   its own top gap. */
+.main {
+  background-color: var(--boostlab-black);
+  color: var(--dark-white);
+  padding-top: calc(var(--space-m) + 3.5rem + var(--space-l));
+  padding-bottom: var(--space-m);
+}
+
+@media (min-width: 64rem) {
+  .main {
+    padding-top: calc(var(--space-m) + 3.3rem + var(--space-l));
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--fs-h1);
+  line-height: 0.88;
+  letter-spacing: 0.04em;
+}
+
+/* ---- the word under the heading ---- */
+
+.word {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  margin-top: 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 2.4rem;
+  line-height: 1;
+  letter-spacing: 0.07em;
+}
+
+/* Decoration only: the empty text after the slash keeps screen readers from reading it. */
+.word::before,
+.word::after {
+  content: "✶";
+  content: "✶" / "";
+  font-size: 0.6em;
+  letter-spacing: 0;
+}
+
+@media (min-width: 48rem) {
+  .word {
+    gap: 2.4rem;
+    font-size: 3.4rem;
+  }
+
+  .word::before,
+  .word::after {
+    font-size: 0.5em;
+  }
+}
+
+@media (min-width: 64rem) {
+  .word {
+    gap: 3.2rem;
+    margin-top: 1.6rem;
+    font-size: var(--fs-h4);
+  }
+}

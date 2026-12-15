@@ -21,31 +21,18 @@ export type NewsItem = {
   url?: string;
 };
 
-export type ShowreelGame = {
+/** A game on the games page: its row in the list and the panel the row opens. */
+export type Game = {
   title: string;
-  /** Tints the progress light, the selected tile's glow and the light behind the video. */
+  /** The game's colour: fills its row on hover and tints its name while open. */
   accent: string;
-  /** The backdrop and particles the games page's stage turns into while this game is on. */
-  theme: GameTheme;
-  /** Shown until the video loads, and on its own while there is no video yet. */
+  /** Key art. Stands in for stills a game doesn't have, and is its image in structured data. */
   poster: SiteMedia;
   /**
-   * The game's tile in the picker. A full square image fills the tile; a cut-out
-   * (`cutout: true`) sits whole on a dark ground tinted with the game's accent.
-   */
-  icon: { url: string; cutout?: boolean };
-  /**
-   * Optional gameplay clip. The stage is 16:9: export at 1920 × 1080 (or 1280 × 720),
-   * H.264 MP4, 10–20 seconds, ideally under 8 MB.
+   * Optional trailer, played in the game's panel. Export at 1920 × 1080 (or 1280 × 720),
+   * H.264 MP4, ideally under 16 MB.
    */
   video?: string;
-  /**
-   * Scale for a clip with black bars baked in, so the picture fills the 16:9 stage (the
-   * sides crop a little in exchange). For bars of b px on a clip h px tall: h / (h - 2b).
-   */
-  videoZoom?: number;
-
-  /* ---- "Our games": each game's chapter in the scroll journey ---- */
 
   /** One punchy line under the game's name. */
   tagline: string;
@@ -53,16 +40,21 @@ export type ShowreelGame = {
   blurb: string;
   /** Short labels: genre, hook. */
   tags: string[];
-  /** Store page, linked from the chapter. */
+  /** Store page. A game with one counts as out now; without one, as coming soon. */
   url?: string;
-  /** Transparent wordmark shown as the chapter title; without one the name is set in type. */
+  /** ISO release date (`2026-10-31`). Without one the list reads "TBA". */
+  released?: string;
+  /**
+   * A short silent loop that plays beside the pointer while it is over the game's row.
+   * Cut it from the trailer: 4–8 seconds, about 960 px wide, no audio, under 500 KB.
+   * Without one the game's stills take turns instead.
+   */
+  preview?: string;
+  /** Transparent wordmark shown in the game's panel; without one the name is set in type. */
   logo?: { url: string; width: number; height: number };
-  /** 16:9 stills (two or three) from the game. Without them the chapter shows the poster. */
+  /** 16:9 stills (two or three) from the game. Without them the panel shows the poster. */
   shots?: string[];
 };
-
-/** Backdrop + particle scene per game: aquarium, desert sunset, crime city. */
-export type GameTheme = "reef" | "desert" | "city";
 
 export type ContactField = "name" | "email" | "subject" | "message";
 
