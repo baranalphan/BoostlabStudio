@@ -216,9 +216,24 @@ export const supportContact = {
  * links to it, it stays out of the sitemap and search results, and any code not listed
  * here is a 404. To retire a leaked code, add a new one, print new stickers and then
  * remove the old one.
+ *
+ * While `redirectUrl` is set, scanning a sticker skips the page and goes straight there
+ * (a temporary 307, so the stickers can be pointed elsewhere later). Set it to null to
+ * bring the page back.
  */
-export const qrLanding = {
+export const qrLanding: {
+  codes: string[];
+  redirectUrl: string | null;
+  lang: string;
+  home: string;
+  kicker: string;
+  title: string;
+  photoLink: { label: string; url: string };
+  steamLink: { label: string; url: string };
+  socialsLabel: string;
+} = {
   codes: ["a4455576"],
+  redirectUrl: "https://store.steampowered.com/app/5174770/Sins_Simulator/",
   lang: "tr",
   home: "Ana Sayfa",
   kicker: "Boostlab Studio",
