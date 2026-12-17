@@ -41,7 +41,7 @@ export const footer = {
   legal: [{ label: "Terms", url: "/terms" }] satisfies SiteLink[],
   socials: [
     { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/idlereef" },
-    { label: "Steam", icon: "steam", url: "https://store.steampowered.com/app/5174770/Sins_Simulator/" },
+    { label: "Steam", icon: "steam", url: "https://store.steampowered.com/curator/46610619" },
     { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/company/boostlab-info/" },
     { label: "Discord", icon: "discord" },
   ] as { label: string; icon: "instagram" | "steam" | "linkedin" | "discord"; url?: string }[],
