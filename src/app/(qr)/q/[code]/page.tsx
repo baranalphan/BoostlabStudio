@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { QrLanding } from "@/components/sites/boostlab/blocks/QrLanding";
 import { qrLanding } from "@/components/sites/boostlab/content";
 
@@ -20,6 +19,5 @@ export const metadata: Metadata = {
 };
 
 export default function QrPage() {
-  if (qrLanding.redirectUrl) redirect(qrLanding.redirectUrl);
   return <QrLanding />;
 }
